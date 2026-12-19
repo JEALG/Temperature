@@ -47,7 +47,6 @@ function temperature_update()
     // Clef API
     jeedom::getApiKey('temperature');
     $pluginId = basename(realpath(__DIR__ . '/..'));
-    config::save('api', config::genKey(), $pluginId);
     config::save("api::{$pluginId}::mode", 'disable');
     config::save("api::{$pluginId}::restricted", 1);
 
