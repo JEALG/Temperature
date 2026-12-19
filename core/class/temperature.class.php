@@ -274,12 +274,12 @@ class temperature extends eqLogic
 
         if ($this->getConfiguration('temperature') == '') {
             throw new Exception(__((__('Le champ TEMPERATURE ne peut être vide pour l\'équipement : ', __FILE__)) . $this->getName(), __FILE__));
-            log::add('temperature', 'error', '│ ' . __('Configuration : Température inexistant pour l\'équipement', __FILE__) . ' : ' . $this->getName() . ' ' . $this->getConfiguration('temperature'));
+            log::add('temperature', 'error',  __('Configuration : Température inexistant pour l\'équipement', __FILE__) . ' : ' . $this->getName() . ' ' . $this->getConfiguration('temperature'));
         }
 
         if ($this->getConfiguration('humidite') == '') {
             throw new Exception(__((__('Le champ HUMIDITÉ RELATIVE ne peut être vide pour l\'équipement : ', __FILE__)) . $this->getName(), __FILE__));
-            log::add('temperature', 'error', '│ ' . __('Configuration : Humidité Relative inexistant pour l\'équipement', __FILE__) . ' : ' . $this->getName() . ' ' . $this->getConfiguration('humidite'));
+            log::add('temperature', 'error', __('Configuration : Humidité Relative inexistant pour l\'équipement', __FILE__) . ' : ' . $this->getName() . ' ' . $this->getConfiguration('humidite'));
         }
         /* Provisoire */
         if ($this->getConfiguration('vent') != '') {
@@ -290,7 +290,7 @@ class temperature extends eqLogic
         }
         if ($this->getConfiguration('wind') == '') {
             throw new Exception(__((__('Le champ VITESSE DU VENT ne peut être vide pour l\'équipement : ', __FILE__)) . $this->getName(), __FILE__));
-            log::add('temperature', 'error', '│ ' . __('Configuration : Vitesse du vent inexistant pour l\'équipement', __FILE__) . ' : ' . $this->getName() . ' ' . $this->getConfiguration('vent'));
+            log::add('temperature', 'error', __('Configuration : Vitesse du vent inexistant pour l\'équipement', __FILE__) . ' : ' . $this->getName() . ' ' . $this->getConfiguration('vent'));
         }
     }
 
