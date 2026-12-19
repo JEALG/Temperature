@@ -22,7 +22,6 @@ if (!isConnect()) {
     die();
 }
 ?>
-
 <script>
     setTimeout(function() {
         /*
