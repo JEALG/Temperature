@@ -12,7 +12,7 @@
 	"usage": "Ce plugin permet de calculer l'effet du vent sur la température ressentie, windchill (plutôt lorsque les températures sont basses), ainsi que l'effet d'inconfort provoqué par le taux d'humidité lorsque les températures sont élevées (humidex).",
 	"licence": "AGPL",
 	"author": "JAG",
-	"require": "4.6",
+	"require": "4.5",
 	"os": {
 		"min": 12,
 		"max": ""
@@ -31,8 +31,8 @@
 	],
 	"changelog": "https://jealg.github.io/documentation/plugin-temperature/#language#/changelog",
 	"documentation": "https://jealg.github.io/documentation/plugin-temperature/#language#/",
-	"changelog_beta": "https://jealg.github.io/documentation/plugin-temperaturee/beta/#language#/changelog",
-	"documentation_beta": "https://jealg.github.io/documentation/plugin-temperature/#language#/",
+	"changelog_beta": "https://jealg.github.io/documentation/plugin-temperature/beta/#language#/changelog",
+	"documentation_beta": "https://jealg.github.io/documentation/plugin-temperature/beta/#language#/doc",
 	"link": {
 		"forum": "https://community.jeedom.com/tag/plugin-temperature"
 	},

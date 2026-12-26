@@ -133,6 +133,14 @@ $eqLogics = eqLogic::byType($plugin->getId());
                             <!-- Paramètres spéficique de l'équipement -->
                             <legend><i class="fas fa-cogs"></i> {{Paramètres spécifiques}}</legend>
                             <div class="form-group">
+                                <label class="col-sm-4 control-label">{{Recopie des mesures}}
+                                    <sup><i class="fas fa-question-circle" title="{{Cocher pour recopier les mesures choisies ci-dessous (température, humidité, vitesse du vent) dans des commandes info de l'équipement. Décoché : ces commandes ne sont pas créées, et celles déjà créées ne sont plus mises à jour (elles peuvent être supprimées).}}"></i></sup>
+                                </label>
+                                <div class="col-sm-6">
+                                    <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="copySourceCmd">{{Recopier les données des paramètres dans les commandes}}</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
                                 <label class="col-sm-4 control-label">{{Température}}
                                     <sup><i class="fas fa-question-circle" title="{{(°C) Température}}"></i></sup>
                                 </label>
@@ -144,6 +152,7 @@ $eqLogics = eqLogic::byType($plugin->getId());
                                         </span>
                                     </div>
                                 </div>
+                                <div class="col-sm-2"><span class="temperatureValue" data-key="temperature"></span></div>
                             </div>
                             <div class="form-group">
                                 <label class="col-sm-4 control-label">{{Offset Température}}
@@ -165,6 +174,7 @@ $eqLogics = eqLogic::byType($plugin->getId());
                                         </span>
                                     </div>
                                 </div>
+                                <div class="col-sm-2"><span class="temperatureValue" data-key="humidite"></span></div>
                             </div>
                             <div class="form-group">
                                 <label class="col-sm-4 control-label">{{Vitesse du Vent}}
@@ -174,17 +184,32 @@ $eqLogics = eqLogic::byType($plugin->getId());
                                     <div class="input-group">
                                         <input type="text" class="eqLogicAttr form-control roundedLeft" data-l1key="configuration" data-l2key="wind" placeholder="{{Vitesse du Vent}}">
                                         <span class="input-group-btn">
-                                            <a class="btn btn-default listCmdActionOther roundedRight" title="{{Rechercher une commande}}""><i class=" fas fa-list-alt"></i></a>
+                                            <a class="btn btn-default listCmdActionOther roundedRight" title="{{Rechercher une commande}}"><i class="fas fa-list-alt"></i></a>
                                         </span>
                                     </div>
                                 </div>
+                                <div class="col-sm-2"><span class="temperatureValue" data-key="wind"></span></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">{{Direction du Vent}}
+                                    <sup><i class="fas fa-question-circle" title="{{(°) Direction d'où vient le vent (0 à 360° ou N, NE, E...). Facultatif : sert uniquement au widget (boussole), pas aux calculs.}}"></i></sup>
+                                </label>
+                                <div class="col-sm-6">
+                                    <div class="input-group">
+                                        <input type="text" class="eqLogicAttr form-control roundedLeft" data-l1key="configuration" data-l2key="wind_dir" placeholder="{{Direction du Vent}}">
+                                        <span class="input-group-btn">
+                                            <a class="btn btn-default listCmdInfoAny roundedRight" title="{{Rechercher une commande}}"><i class="fas fa-list-alt"></i></a>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-2"><span class="temperatureValue" data-key="wind_dir"></span></div>
                             </div>
                             <div class="form-group">
                                 <label class="col-sm-4 control-label">{{Seuil Préalerte Humidex}}
                                     <sup><i class="fas fa-question-circle" title="{{(°C) Seuil de déclenchement de la préalerte inconfort de l'indice de température, 30°C par défaut}}"></i></sup>
                                 </label>
                                 <div class="col-md-2">
-                                    <input type="number" step="0.1"" class=" eqLogicAttr form-control" data-l1key="configuration" data-l2key="PRE_SEUIL" value="30" placeholder="{{30}}">
+                                    <input type="number" step="0.1" class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="PRE_SEUIL" value="30" placeholder="{{30}}">
                                 </div>
                             </div>
                             <div class="form-group">

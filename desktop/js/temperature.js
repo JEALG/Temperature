@@ -26,60 +26,94 @@ $('#div_pageContainer').off('click','.listCmdActionOther').on('click','.listCmdA
 	var el = $(this);
 	jeedom.cmd.getSelectModal({cmd: {type: 'info',subType : 'numeric'}}, function (result) {
 	  el.closest('.input-group').find('input').value(result.human);
+	  temperatureShowValues();
 	});
 });
 
-$('#bt_autoDEL_eq').on('click', function () {
-	var dialog_title = '{{Recréer les commandes}}';
-	var dialog_message = '<form class="form-horizontal" onsubmit="return false;">';
-	dialog_title = '{{Recréer les commandes}}';
-	dialog_message += '<label class="lbl lbl-warning" for="name">{{Attention, cela va supprimer les commandes existantes.}}</label> ';
-	dialog_message += '</form>';
-	bootbox.dialog({
-		title: dialog_title,
-		message: dialog_message,
-		buttons: {
-			"{{Annuler}}": {
-				className: "btn-danger",
-				callback: function () {}
-			},
-			success: {
-				label: "{{Démarrer}}",
-				className: "btn-success",
-				callback: function () {
-					bootbox.confirm('{{Etes-vous sûr de vouloir récréer toutes les commandes ? Cela va supprimer les commandes existantes}}', function (result) {
-						if (result) {
-							$.ajax({
-								type: "POST",
-								url: "plugins/temperature/core/ajax/temperature.ajax.php",
-								data: {
-									action: "autoDEL_eq",
-									id: $('.eqLogicAttr[data-l1key=id]').value(),
-								},
-								dataType: 'json',
-								error: function (request, status, error) {
-									handleAjaxError(request, status, error);
-								},
-								success: function (data) {
-									if (data.state != 'ok') {
-										$('#div_alert').showAlert({
-											message: data.result,
-											level: 'danger'
-										});
-										return;
-									}
-									$('#div_alert').showAlert({
-										message: '{{Opération réalisée avec succès}}',
-										level: 'success'
-									});
-									$('.eqLogicDisplayCard[data-eqLogic_id=' + $('.eqLogicAttr[data-l1key=id]').value() + ']').click();
-								}
-							});
-						}
-					});
+// Direction du vent : info numérique (degrés) ou texte (N, NE...)
+$('#div_pageContainer').off('click','.listCmdInfoAny').on('click','.listCmdInfoAny', function () {
+	var el = $(this);
+	jeedom.cmd.getSelectModal({cmd: {type: 'info'}}, function (result) {
+	  el.closest('.input-group').find('input').value(result.human);
+	  temperatureShowValues();
+	});
+});
+
+/*
+* Valeur actuelle des commandes choisies (température, humidité, vent, direction du vent), affichée après chaque champ
+*/
+function temperatureShowValues() {
+	var values = {};
+	document.querySelectorAll('.temperatureValue').forEach(function (span) {
+		var input = document.querySelector('.eqLogicAttr[data-l1key=configuration][data-l2key=' + span.getAttribute('data-key') + ']');
+		var value = input ? input.value.trim() : '';
+		span.textContent = '';
+		span.className = 'temperatureValue';
+		if (value !== '') values[span.getAttribute('data-key')] = value;
+	});
+	if (Object.keys(values).length === 0) return;
+	$.ajax({
+		type: 'POST',
+		url: 'plugins/temperature/core/ajax/temperature.ajax.php',
+		data: {action: 'getValues', values: JSON.stringify(values)},
+		dataType: 'json',
+		global: false,
+		success: function (data) {
+			if (data.state != 'ok') return;
+			Object.keys(data.result).forEach(function (key) {
+				var span = document.querySelector('.temperatureValue[data-key=' + key + ']');
+				if (!span) return;
+				var result = data.result[key];
+				if (result === null) {
+					span.textContent = '{{Commande introuvable}}';
+					span.className = 'temperatureValue label label-danger';
+				} else {
+					span.textContent = (result.value === '' ? '-' : result.value) + (result.unit ? ' ' + result.unit : '');
+					span.className = 'temperatureValue label label-info';
 				}
-			},
+			});
 		}
+	});
+}
+
+// Saisie à la main d'une commande dans un champ
+$('#div_pageContainer').off('change', '.eqLogicAttr[data-l1key=configuration][data-l2key=temperature], .eqLogicAttr[data-l1key=configuration][data-l2key=humidite], .eqLogicAttr[data-l1key=configuration][data-l2key=wind], .eqLogicAttr[data-l1key=configuration][data-l2key=wind_dir]').on('change', '.eqLogicAttr[data-l1key=configuration][data-l2key=temperature], .eqLogicAttr[data-l1key=configuration][data-l2key=humidite], .eqLogicAttr[data-l1key=configuration][data-l2key=wind], .eqLogicAttr[data-l1key=configuration][data-l2key=wind_dir]', temperatureShowValues);
+
+// Chargement de l'équipement (appelé par le core une fois les champs remplis)
+function printEqLogic(_eqLogic) {
+	temperatureShowValues();
+}
+
+$('#bt_autoDEL_eq').on('click', function () {
+	// Confirmation (jeeDialog du core) puis suppression des commandes de l'équipement
+	jeeDialog.confirm('{{Etes-vous sûr de vouloir récréer toutes les commandes ? Cela va supprimer les commandes existantes}}', function (result) {
+		if (!result) return;
+		$.ajax({
+			type: "POST",
+			url: "plugins/temperature/core/ajax/temperature.ajax.php",
+			data: {
+				action: "autoDEL_eq",
+				id: $('.eqLogicAttr[data-l1key=id]').value(),
+			},
+			dataType: 'json',
+			error: function (request, status, error) {
+				handleAjaxError(request, status, error);
+			},
+			success: function (data) {
+				if (data.state != 'ok') {
+					jeedomUtils.showAlert({
+						message: data.result,
+						level: 'danger'
+					});
+					return;
+				}
+				jeedomUtils.showAlert({
+					message: '{{Opération réalisée avec succès}}',
+					level: 'success'
+				});
+				$('.eqLogicDisplayCard[data-eqLogic_id=' + $('.eqLogicAttr[data-l1key=id]').value() + ']').click();
+			}
+		});
 	});
 });
 
@@ -143,7 +177,7 @@ function addCmdToTable(_cmd) {
 		id: $('.eqLogicAttr[data-l1key=id]').value(),
 		filter: { type: 'info' },
 		error: function (error) {
-			$('#div_alert').showAlert({ message: error.message, level: 'danger' })
+			jeedomUtils.showAlert({ message: error.message, level: 'danger' })
 		},
 		success: function (result) {
 			tr.find('.cmdAttr[data-l1key=value]').append(result)
