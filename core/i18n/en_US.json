@@ -1,8 +1,8 @@
 {
     "plugins\/temperature\/core\/ajax\/temperature.ajax.php": {
         "401 - Accès non autorisé": "401 - Unauthorized Access",
-        "Aucune methode correspondante à : ": "No method corresponding to:",
-        "Plugin inconnu vérifier l\\'id": "Unknown plugin check l\\'id",
+        "Aucune méthode correspondante à : ": "No method corresponding to: ",
+        "Plugin inconnu, vérifier l\\'ID": "Unknown plugin, check the ID",
         "Température eqLogic non trouvé : ": "Temperature eqLogic not found :"
     },
     "plugins\/temperature\/core\/class\/temperature.class.php": {
@@ -21,7 +21,7 @@
         "Calcul du point de rosée": "Dew point calculation",
         "Cas Actuel N°": "Current case no",
         "Chaud": "Hot",
-        "Configuration :": "Configuration :",
+        "Configuration :": "Configuration:",
         "Coup de chaleur imminent (danger de mort).": "Imminent heat stroke (danger of death).",
         "Création Commande": "Command creation",
         "Création des commandes": "Commands creation",
@@ -33,7 +33,6 @@
         "Détails des équipements": "Equipment details",
         "En baisse": "Falling",
         "En hausse": "Rising",
-        "Etat alerte rosée": "Dew alert status",
         "Faible risque de gelures": "Low risk of frostbite",
         "Faible risque de gelures et d’hypothermie": "Low risk of frostbite and hypothermia",
         "Fichier de description des commandes illisible": "Unreadable command description file",
@@ -67,7 +66,7 @@
         "Offset Température": "Offset Temperature",
         "Ordre": "Order",
         "Oui": "Yes",
-        "Pas d\\'action pour la commande execute": "No action for execute command",
+        "Pas d\\'action pour la commande exécutée": "No action for the executed command",
         "Pas d\\'alerte": "No alert",
         "Pas de risque de gelures ni d’hypothermie (pour une exposition normale)": "No risk of frostbite or hypothermia (for normal exposure)",
         "Point de Givrage": "Icing Point",
@@ -87,7 +86,7 @@
         "Sensation d\\'inconfort assez grande. Prudence. Ralentir certaines activités en plein air.": "Quite a feeling of discomfort. Caution. Slow down some outdoor activities.",
         "Sensation d\\'inconfort généralisée. Danger. Éviter les efforts.": "Generalized feeling of discomfort. Hazard. Avoid effort.",
         "Sensation d\\'inconfort plus ou moins grande": "Feeling of greater or lesser discomfort",
-        "Sensation de bien être": "Feeling of well-being",
+        "Sensation de bien-être": "Feeling of well-being",
         "Sensation de frais ou de froid": "Feeling cool or cold",
         "Seuil Alerte Haute": "High alert threshold",
         "Seuil Alerte Haute Humidex": "Humidex high alert threshold",
@@ -109,7 +108,7 @@
         "Type de générique": "Generic type",
         "Variable": "Variable",
         "Vitesse du Vent": "Wind speed",
-        "Volume specifique [variable : v]": "Specific volume [variable : v]",
+        "Volume spécifique [variable : v]": "Specific volume [variable : v]",
         "Vérifier l\\'équipement source": "Check the source device",
         "doit être activé": "must be activated",
         "doit être un nombre": "must be a number",
@@ -122,7 +121,8 @@
         "nulle, calcul avec": "is zero, calculation with",
         "pour l\\'équipement": "for equipment",
         "trop faible pour le calcul": "too low for the calculation",
-        "valeur par défaut": "default value"
+        "valeur par défaut": "default value",
+        "État alerte rosée": "Dew alert status"
     },
     "plugins\/temperature\/core\/config\/json\/cmd\/temperature.json": {
         "Alerte Humidex": "Humidex Alert",
@@ -130,7 +130,7 @@
         "Indice de Chaleur (Humidex)": "Heat Index (Humidex)",
         "Message": "Message",
         "Message numérique": "Digital message",
-        "Pré Alerte Humidex": "Humidex Pre Alert",
+        "Préalerte Humidex": "Humidex Pre Alert",
         "Température": "Temperature",
         "Température ressentie": "Felt temperature",
         "Vitesse du Vent": "Wind speed"
@@ -144,7 +144,6 @@
         "Commande information liée": "Command related information",
         "Commande introuvable": "Command not found",
         "Configuration avancée": "Advanced configuration",
-        "Etes-vous sûr de vouloir récréer toutes les commandes ? Cela va supprimer les commandes existantes": "Are you sure you want to recreate all the commands? This will delete the existing commands",
         "Historiser": "Historize",
         "Inverser": "Invert",
         "La pression de cet équipement est en Pa : non reprise, choisir une commande en hPa": "The pressure of this device is in Pa: not used, choose a command in hPa",
@@ -158,7 +157,8 @@
         "Supprimer la commande": "Delete command",
         "Tester": "Test",
         "Unité": "Unit",
-        "Valider": "Validate"
+        "Valider": "Validate",
+        "Êtes-vous sûr de vouloir recréer toutes les commandes ? Cela va supprimer les commandes existantes": "Are you sure you want to recreate all the commands? This will delete the existing commands"
     },
     "plugins\/temperature\/desktop\/php\/temperature.php": {
         "(%) Humidité Relative": "(%) Relative humidity",
@@ -186,7 +186,6 @@
         "Configuration avancée": "Advanced configuration",
         "Direction du Vent": "Wind Direction",
         "Dupliquer": "Duplicate",
-        "Equipement": "Equipment",
         "Gestion": "Management",
         "Humidité Relative": "Relative humidity",
         "Informations": "Information",
@@ -219,12 +218,15 @@
         "Visible": "Visible",
         "Vitesse du Vent": "Wind speed",
         "À ajuster en fonction des observations locales et de la position de la sonde, 0 par défaut.": "To be adjusted according to local observations and the position of the probe, 0 by default.",
+        "Équipement": "Equipment",
         "Équipement non visible": "Visible equipment",
         "Équipement visible": "Visible equipment"
     },
     "plugins\/temperature\/plugin_info\/install.php": {
-        "Correction de l\\'Arrondi (Nombre de décimale) pour": "Rounding correction (number of decimal places) for",
+        "Correction de l\\'arrondi (nombre de décimales) pour": "Rounding correction (number of decimal places) for",
         "Mise en place des nouveautés": "Implementation of new features",
+        "Nom de commande corrigé": "Command name corrected",
+        "Nom de commande non corrigé": "Command name not corrected",
         "Par la valeur": "By value",
         "Recopie des mesures": "Measurements copy",
         "Réglage vent renommé wind": "Setting vent renamed wind",

@@ -25,7 +25,7 @@
     // L'ordre des commandes suit ce fichier. Réglages de création seulement : une commande existante n'est jamais modifiée.
     "commands": [
         {
-            "name": "{{Pré Alerte Humidex}}",
+            "name": "{{Préalerte Humidex}}",
             "logicalId": "alert_1",
             "type": "info",
             "subtype": "binary",

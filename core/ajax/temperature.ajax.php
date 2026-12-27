@@ -29,7 +29,7 @@ try {
     if (init('action') == 'getTemperature') {
         $temperature = temperature::byId(init('id'));
         if (!is_object($temperature)) {
-            throw new Exception(__('Plugin inconnu vérifier l\'id', __FILE__));
+            throw new Exception(__('Plugin inconnu, vérifier l\'ID', __FILE__));
         }
         $return = utils::o2a($temperature);
         $return['cmd'] = array();
@@ -68,7 +68,7 @@ try {
         ajax::success();
     }
 
-    throw new Exception(__('Aucune methode correspondante à : ', __FILE__) . init('action'));
+    throw new Exception(__('Aucune méthode correspondante à : ', __FILE__) . init('action'));
     /*     * *********Catch exeption*************** */
 } catch (Throwable $e) {
     ajax::error(displayException($e), $e->getCode());

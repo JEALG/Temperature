@@ -1,8 +1,8 @@
 {
     "plugins\/temperature\/core\/ajax\/temperature.ajax.php": {
         "401 - Accès non autorisé": "401 - Nicht autorisierter Zugriff",
-        "Aucune methode correspondante à : ": "Keine passende Methode zu :",
-        "Plugin inconnu vérifier l\\'id": "Plugin unbekannt überprüfen l'id",
+        "Aucune méthode correspondante à : ": "Keine passende Methode zu : ",
+        "Plugin inconnu, vérifier l\\'ID": "Plugin unbekannt überprüfen l'id",
         "Température eqLogic non trouvé : ": "EqLogic-Temperatur nicht gefunden :"
     },
     "plugins\/temperature\/core\/class\/temperature.class.php": {
@@ -33,7 +33,6 @@
         "Détails des équipements": "Gerätedetails",
         "En baisse": "Fallend",
         "En hausse": "Steigend",
-        "Etat alerte rosée": "Status Tauwarnung",
         "Faible risque de gelures": "Geringes Risiko von Erfrierungen",
         "Faible risque de gelures et d’hypothermie": "Geringes Risiko von Erfrierungen und Unterkühlung",
         "Fichier de description des commandes illisible": "Befehlsbeschreibungsdatei nicht lesbar",
@@ -67,7 +66,7 @@
         "Offset Température": "Offset Temperatur",
         "Ordre": "Reihenfolge",
         "Oui": "Ja",
-        "Pas d\\'action pour la commande execute": "Keine Aktion für den Befehl execute",
+        "Pas d\\'action pour la commande exécutée": "Keine Aktion für den Befehl execute",
         "Pas d\\'alerte": "Kein Alarm",
         "Pas de risque de gelures ni d’hypothermie (pour une exposition normale)": "Kein Risiko von Erfrierungen oder Unterkühlung (bei normaler Exposition)",
         "Point de Givrage": "Vereisungspunkt",
@@ -87,7 +86,7 @@
         "Sensation d\\'inconfort assez grande. Prudence. Ralentir certaines activités en plein air.": "Ziemlich großes Unbehagen. Lassen Sie Vorsicht walten. Verlangsamen Sie einige Aktivitäten im Freien.",
         "Sensation d\\'inconfort généralisée. Danger. Éviter les efforts.": "Allgemeines Gefühl des Unbehagens. Gefahr. Vermeiden von Anstrengungen.",
         "Sensation d\\'inconfort plus ou moins grande": "Mehr oder weniger starkes Unwohlsein",
-        "Sensation de bien être": "Gefühl des Wohlbefindens",
+        "Sensation de bien-être": "Gefühl des Wohlbefindens",
         "Sensation de frais ou de froid": "Frisches oder kaltes Gefühl",
         "Seuil Alerte Haute": "Schwelle Hoher Alarm",
         "Seuil Alerte Haute Humidex": "Hohe Humidex-Alarmschwelle",
@@ -109,7 +108,7 @@
         "Type de générique": "Art des Vorspanns",
         "Variable": "Umlaufend",
         "Vitesse du Vent": "Windgeschwindigkeit",
-        "Volume specifique [variable : v]": "Spezifische Lautstärke [Variable: v]",
+        "Volume spécifique [variable : v]": "Spezifische Lautstärke [Variable: v]",
         "Vérifier l\\'équipement source": "Quellgerät überprüfen",
         "doit être activé": "muss aktiviert werden",
         "doit être un nombre": "muss eine Zahl sein",
@@ -122,7 +121,8 @@
         "nulle, calcul avec": "ist null, Berechnung mit",
         "pour l\\'équipement": "für die Ausstattung",
         "trop faible pour le calcul": "zu niedrig für die Berechnung",
-        "valeur par défaut": "Standardwert"
+        "valeur par défaut": "Standardwert",
+        "État alerte rosée": "Status Tauwarnung"
     },
     "plugins\/temperature\/core\/config\/json\/cmd\/temperature.json": {
         "Alerte Humidex": "Humidex-Alarm",
@@ -130,7 +130,7 @@
         "Indice de Chaleur (Humidex)": "Hitzeindex (Humidex)",
         "Message": "Nachricht",
         "Message numérique": "Digitale Nachricht",
-        "Pré Alerte Humidex": "Humidex Pre-Alert",
+        "Préalerte Humidex": "Humidex Pre-Alert",
         "Température": "Temperatur",
         "Température ressentie": "Gefühlte Temperatur",
         "Vitesse du Vent": "Windgeschwindigkeit"
@@ -144,7 +144,6 @@
         "Commande information liée": "Verknüpfter Infobefehl",
         "Commande introuvable": "Befehl nicht gefunden",
         "Configuration avancée": "Erweiterte Konfiguration",
-        "Etes-vous sûr de vouloir récréer toutes les commandes ? Cela va supprimer les commandes existantes": "Sind Sie sicher, dass Sie alle Befehle rekreieren möchten? Dies wird die vorhandenen Befehle löschen",
         "Historiser": "Chronik",
         "Inverser": "Umgekehrt",
         "La pression de cet équipement est en Pa : non reprise, choisir une commande en hPa": "Der Druck dieses Geräts ist in Pa: nicht übernommen, einen Befehl in hPa wählen",
@@ -158,7 +157,8 @@
         "Supprimer la commande": "Befehl löschen",
         "Tester": "Prüfung",
         "Unité": "Unit",
-        "Valider": "Bestätigen"
+        "Valider": "Bestätigen",
+        "Êtes-vous sûr de vouloir recréer toutes les commandes ? Cela va supprimer les commandes existantes": "Sind Sie sicher, dass Sie alle Befehle rekreieren möchten? Dies wird die vorhandenen Befehle löschen"
     },
     "plugins\/temperature\/desktop\/php\/temperature.php": {
         "(%) Humidité Relative": "(%) Relative Luftfeuchtigkeit",
@@ -186,7 +186,6 @@
         "Configuration avancée": "Erweiterte Konfiguration",
         "Direction du Vent": "Windrichtung",
         "Dupliquer": "Duplikat",
-        "Equipement": "Gerät",
         "Gestion": "Management",
         "Humidité Relative": "Relative Luftfeuchtigkeit",
         "Informations": "Information",
@@ -219,12 +218,15 @@
         "Visible": "Sichtbar",
         "Vitesse du Vent": "Windgeschwindigkeit",
         "À ajuster en fonction des observations locales et de la position de la sonde, 0 par défaut.": "Wird entsprechend den örtlichen Beobachtungen und der Position der Sonde angepasst, Standard ist 0.",
+        "Équipement": "Gerät",
         "Équipement non visible": "Nicht sichtbare Ausstattung",
         "Équipement visible": "Sichtbare Ausstattung"
     },
     "plugins\/temperature\/plugin_info\/install.php": {
-        "Correction de l\\'Arrondi (Nombre de décimale) pour": "Rundungskorrektur (Anzahl der Dezimalstellen) für",
+        "Correction de l\\'arrondi (nombre de décimales) pour": "Rundungskorrektur (Anzahl der Dezimalstellen) für",
         "Mise en place des nouveautés": "Einführung von Neuerungen",
+        "Nom de commande corrigé": "Befehlsname korrigiert",
+        "Nom de commande non corrigé": "Befehlsname nicht korrigiert",
         "Par la valeur": "Nach Wert",
         "Recopie des mesures": "Kopie der Messwerte",
         "Réglage vent renommé wind": "Einstellung vent in wind umbenannt",

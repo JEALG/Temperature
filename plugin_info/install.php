@@ -116,6 +116,7 @@ function temperature_update()
     // Sauvegarde complète (postSave) : nouvelles commandes créées puis valeurs mises à jour pour les équipements actifs
     // Erreur d'un équipement (configuration incomplète) déjà ajoutée au log par le plugin : la mise à jour continue avec les suivants
     temperature_removeConstantCalcul();
+    temperature_fixCmdNames();
     foreach (eqLogic::byType('temperature') as $eq) {
         try {
             $eq->save();
@@ -133,7 +134,7 @@ function temperature_updateLogicalId($eqLogic, $from, $to, $_historizeRound = nu
             $command->setLogicalId($to);
         }
         if ($_historizeRound != null) {
-            log::add('temperature', 'debug', '[INFO] ' . __('Correction de l\'Arrondi (Nombre de décimale) pour', __FILE__) . ' : ' . $from . ' ->  ' . __('Par la valeur', __FILE__) . ' : ' . $_historizeRound);
+            log::add('temperature', 'debug', '[INFO] ' . __('Correction de l\'arrondi (nombre de décimales) pour', __FILE__) . ' : ' . $from . ' ->  ' . __('Par la valeur', __FILE__) . ' : ' . $_historizeRound);
             $command->setConfiguration('historizeRound', $_historizeRound);
         }
         if ($name != null) {
@@ -191,6 +192,30 @@ function temperature_removeConstantCalcul()
                 $cmd->setConfiguration('calculValueOffset', '');
                 $cmd->save(true);
                 log::add('temperature', 'debug', '│ ───▶︎ ' . $eqLogic->getHumanName() . ' : ' . $cmd->getName() . ' : ' . __('formule de calcul incorrecte supprimée', __FILE__) . ' (' . $calcul . ')');
+            }
+        }
+    }
+}
+
+// Noms de commandes corrigés (fautes d'orthographe) : la commande garde son id, ses scénarios et son historique
+// Commande renommée seulement si elle porte encore l'ancien nom : un nom choisi par l'utilisateur est conservé
+function temperature_fixCmdNames()
+{
+    $names = array(
+        'Pré Alerte Humidex' => 'Préalerte Humidex',
+    );
+    foreach (eqLogic::byType('temperature') as $eqLogic) {
+        foreach ($eqLogic->getCmd() as $cmd) {
+            if (!isset($names[$cmd->getName()])) continue;
+            $old = $cmd->getName();
+            $new = $names[$old];
+            if (is_object(cmd::byEqLogicIdCmdName($eqLogic->getId(), $new))) continue;
+            try {
+                $cmd->setName($new);
+                $cmd->save(true);
+                log::add('temperature', 'debug', '│ ───▶︎ ' . $eqLogic->getHumanName() . ' : ' . __('Nom de commande corrigé', __FILE__) . ' : ' . $old . ' ───▶︎ ' . $new);
+            } catch (Exception $e) {
+                log::add('temperature', 'debug', '│ ───▶︎ ' . $eqLogic->getHumanName() . ' : ' . __('Nom de commande non corrigé', __FILE__) . ' : ' . $old . ' (' . $e->getMessage() . ')');
             }
         }
     }

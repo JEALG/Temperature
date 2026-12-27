@@ -150,7 +150,7 @@ function printEqLogic(_eqLogic) {
 
 $('#bt_autoDEL_eq').on('click', function () {
 	// Confirmation (jeeDialog du core) puis suppression des commandes de l'équipement
-	jeeDialog.confirm('{{Etes-vous sûr de vouloir récréer toutes les commandes ? Cela va supprimer les commandes existantes}}', function (result) {
+	jeeDialog.confirm('{{Êtes-vous sûr de vouloir recréer toutes les commandes ? Cela va supprimer les commandes existantes}}', function (result) {
 		if (!result) return;
 		$.ajax({
 			type: "POST",

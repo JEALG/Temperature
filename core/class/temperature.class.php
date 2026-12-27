@@ -780,7 +780,7 @@ class temperature extends eqLogic
         $humi_a = 0.622 * $ratio;
         self::logLine(__('Humidité absolue en kg d\'eau par kg d\'air', __FILE__) . ' : ' . $humi_a . ' kg');
         $v = 461.24 * (0.622 + $humi_a) * ($temperature + 273.15) / $pressure_pa;
-        self::logLine(__('Volume specifique [variable : v]', __FILE__) . ' : ' . $v . ' m³/kg');
+        self::logLine(__('Volume spécifique [variable : v]', __FILE__) . ' : ' . $v . ' m³/kg');
         $result = array(
             'humidityabs_m3' => 1000 * $humi_a / $v,
             'pressure_vapor' => $pressure_vapor,
@@ -808,7 +808,7 @@ class temperature extends eqLogic
         $gap = $temperature - $rosee;
         $alert = ($gap <= $dpr) ? 1 : 0;
         self::logLine(__('Point de Rosée', __FILE__) . ' : ' . $rosee . ' °C');
-        self::logLine(__('Température / point de Rosée', __FILE__) . ' : ' . $gap . ' °C ── ' . __('Seuil DPR', __FILE__) . ' : ' . $dpr . ' °C ── ' . __('Etat alerte rosée', __FILE__) . ' : ' . $alert);
+        self::logLine(__('Température / point de Rosée', __FILE__) . ' : ' . $gap . ' °C ── ' . __('Seuil DPR', __FILE__) . ' : ' . $dpr . ' °C ── ' . __('État alerte rosée', __FILE__) . ' : ' . $alert);
         return array('rosee' => $rosee, 'alert_1' => $alert);
     }
 
@@ -940,7 +940,7 @@ class temperature extends eqLogic
             // Humidex inférieur ou égal au seuil, sinon 8 (1 : humidex inférieur à 15)
             $levels = array(
                 array(19, 2, __('Aucun inconfort', __FILE__)),
-                array(29, 3, __('Sensation de bien être', __FILE__)),
+                array(29, 3, __('Sensation de bien-être', __FILE__)),
                 array(34, 4, __('Sensation d\'inconfort plus ou moins grande', __FILE__)),
                 array(39, 5, __('Sensation d\'inconfort assez grande. Prudence. Ralentir certaines activités en plein air.', __FILE__)),
                 array(45, 6, __('Sensation d\'inconfort généralisée. Danger. Éviter les efforts.', __FILE__)),
@@ -992,6 +992,6 @@ class temperatureCmd extends cmd
             $eqLogic::logAdd('debug', ' ─────────▶︎ ' . __('Fin de l\'actualisation manuelle', __FILE__));
             return;
         }
-        $eqLogic::logAdd('debug', '| [WARNING] ' . __('Pas d\'action pour la commande execute', __FILE__) . ' : ' . $this->getLogicalId());
+        $eqLogic::logAdd('debug', '| [WARNING] ' . __('Pas d\'action pour la commande exécutée', __FILE__) . ' : ' . $this->getLogicalId());
     }
 }
