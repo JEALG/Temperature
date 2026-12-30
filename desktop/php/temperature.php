@@ -141,6 +141,14 @@ $eqLogics = eqLogic::byType($plugin->getId());
                                 </div>
                             </div>
                             <div class="form-group">
+                                <label class="col-sm-4 control-label">{{Saison}}
+                                    <sup><i class="fas fa-question-circle" title="{{Cocher pour créer les commandes de la saison (saison en cours, numéro pour l'icône, jours écoulés, prochaine saison et jours restants), calculées par les dates astronomiques des équinoxes et solstices (hémisphère nord). Décoché : ces commandes ne sont pas créées, et celles déjà créées ne sont plus mises à jour (elles peuvent être supprimées).}}"></i></sup>
+                                </label>
+                                <div class="col-sm-6">
+                                    <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="createSeason">{{Créer les commandes de la saison}}</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
                                 <label class="col-sm-4 control-label">{{Température}}
                                     <sup><i class="fas fa-question-circle" title="{{(°C) Température}}"></i></sup>
                                 </label>
