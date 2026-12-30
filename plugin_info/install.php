@@ -20,13 +20,6 @@ require_once dirname(__FILE__) . '/../../../core/php/core.inc.php';
 
 function temperature_install()
 {
-    //Clef API    
-    jeedom::getApiKey('temperature');
-    $pluginId = basename(realpath(__DIR__ . '/..'));
-    config::save('api', config::genKey(), $pluginId);
-    config::save("api::{$pluginId}::mode", 'disable');
-    config::save("api::{$pluginId}::restricted", 1);
-
     //Config CRON
     config::save('functionality::cron5::enable', 0, 'temperature');
     config::save('functionality::cron10::enable', 0, 'temperature');
@@ -44,12 +37,8 @@ function temperature_install()
 
 function temperature_update()
 {
-    // Clef API
-    jeedom::getApiKey('temperature');
-    $pluginId = basename(realpath(__DIR__ . '/..'));
-    config::save('api', config::genKey(), $pluginId);
-    config::save("api::{$pluginId}::mode", 'disable');
-    config::save("api::{$pluginId}::restricted", 1);
+    // Pas de clé API (aucune API plugin exposée) : purge d'une éventuelle clé héritée
+    temperature_removeApiKey();
 
     $cron = cron::byClassAndFunction('temperature', 'pull');
     if (is_object($cron)) {
@@ -76,42 +65,61 @@ function temperature_update()
         config::save('functionality::cronHourly::enable', 0, 'temperature');
     }
 
+    temperature_removeOldFiles();
+
     $plugin = plugin::byId('temperature');
     $eqLogics = eqLogic::byType($plugin->getId());
-    log::add('temperature', 'debug', '│ :fg-warning:' . (__('Étape', __FILE__)) . ' 1/4 :/fg:───▶︎ ' . (__('Mise en place des nouveautés', __FILE__)));
+    log::add('temperature', 'debug', '│ :fg-warning:' . (__('Étape', __FILE__)) . ' 1/3 :/fg:───▶︎ ' . (__('Mise en place des nouveautés', __FILE__)));
     foreach ($eqLogics as $eqLogic) {
-        //updateLogicalId($eqLogic, 'alert_1',null,null);
-        updateLogicalId($eqLogic, 'IndiceChaleur', 'heat_index', 1);
-        updateLogicalId($eqLogic, 'alerte_humidex', 'alert_2', null);
-        updateLogicalId($eqLogic, 'info_inconfort', 'td', null);
-        updateLogicalId($eqLogic, 'palerte_humidex', 'alert_1', null);
-        updateLogicalId($eqLogic, 'heat_index', 'humidex', 0, 'Indice de Chaleur (Humidex)', 'DELETE'); // Modification du 7/12/2020
-        updateLogicalId($eqLogic, 'windchill', null, 1, 'Température ressentie'); // Modification du 7/12/2020
-        updateLogicalId($eqLogic, 'td', null, null, 'Message'); // Modification du 7/12/2020
-        updateLogicalId($eqLogic, 'td_num', null, null, 'Message numérique'); // Modification du 7/12/2020
-    }
-    log::add('temperature', 'debug', '│ :fg-warning:' . (__('Étape', __FILE__)) . ' 2/4 :/fg:───▶︎ ' . (__('Suppression des commandes obsolètes', __FILE__)));
-    //Suppression commande car il y a un soucis avec modification du 13/09/2024
-    removeLogicId('td');
-    //resave eqs for new cmd:
-    log::add('temperature', 'debug', '│ :fg-warning:' . (__('Étape', __FILE__)) . ' 3/4 :/fg:───▶︎ ' . (__('Sauvegarde des équipements', __FILE__)));
-    try {
-        $eqs = eqLogic::byType('temperature');
-        foreach ($eqs as $eq) {
-            $eq->save(true);
+        //temperature_updateLogicalId($eqLogic, 'alert_1',null,null);
+        temperature_updateLogicalId($eqLogic, 'IndiceChaleur', 'heat_index', 1);
+        temperature_updateLogicalId($eqLogic, 'alerte_humidex', 'alert_2', null);
+        temperature_updateLogicalId($eqLogic, 'info_inconfort', 'td', null);
+        temperature_updateLogicalId($eqLogic, 'palerte_humidex', 'alert_1', null);
+        temperature_updateLogicalId($eqLogic, 'heat_index', 'humidex', 0, 'Indice de Chaleur (Humidex)', 'DELETE'); // Modification du 7/12/2020
+        temperature_updateLogicalId($eqLogic, 'windchill', null, 1, 'Température ressentie'); // Modification du 7/12/2020
+        temperature_updateLogicalId($eqLogic, 'td', null, null, 'Message'); // Modification du 7/12/2020
+        temperature_updateLogicalId($eqLogic, 'td_num', null, null, 'Message numérique'); // Modification du 7/12/2020
+        // Ancien réglage "vent" renommé "wind" (même nom que dans le plugin rosee)
+        if ($eqLogic->getConfiguration('vent', '') != '') {
+            $eqLogic->setConfiguration('wind', $eqLogic->getConfiguration('vent'));
+            $eqLogic->setConfiguration('vent', null);
+            $eqLogic->save(true);
+            log::add('temperature', 'debug', '│ ───▶︎ ' . $eqLogic->getHumanName() . ' : ' . __('Réglage vent renommé wind', __FILE__));
         }
-    } catch (Exception $e) {
-        $e = print_r($e, 1);
-        log::add('temperature', 'error', 'temperature_update ERROR: ' . $e);
+        // Recopie des mesures (case "Recopier les données des paramètres dans les commandes") : conservée pour les équipements qui ont déjà ces commandes, désactivée pour les autres
+        if ($eqLogic->getConfiguration('copySourceCmd', '') === '') {
+            $copy = 0;
+            foreach (array('temperature', 'humidityrel', 'wind') as $logicalId) {
+                if (is_object($eqLogic->getCmd('info', $logicalId))) {
+                    $copy = 1;
+                    break;
+                }
+            }
+            $eqLogic->setConfiguration('copySourceCmd', $copy);
+            $eqLogic->save(true);
+            log::add('temperature', 'debug', '│ ───▶︎ ' . $eqLogic->getHumanName() . ' : ' . __('Recopie des mesures', __FILE__) . ' = ' . $copy);
+        }
     }
-    log::add('temperature', 'debug', '│ :fg-warning:' . (__('Étape', __FILE__)) . ' 4/4 :/fg:───▶︎ ' . (__('Mise à jour des équipements', __FILE__)));
-    //message::add('Plugin Température', 'Merci pour la mise à jour de ce plugin, consultez le changelog.');
-    foreach (eqLogic::byType('temperature') as $temperature) {
-        $temperature->getInformations();
+    log::add('temperature', 'debug', '│ :fg-warning:' . (__('Étape', __FILE__)) . ' 2/3 :/fg:───▶︎ ' . (__('Suppression des commandes obsolètes', __FILE__)));
+    log::add('temperature', 'debug', '│ :fg-warning:' . (__('Étape', __FILE__)) . ' 3/3 :/fg:───▶︎ ' . (__('Sauvegarde des équipements', __FILE__)));
+    // Sauvegarde complète (postSave) : nouvelles commandes créées puis valeurs mises à jour pour les équipements actifs
+    // Erreur d'un équipement (configuration incomplète) déjà ajoutée au log par le plugin : la mise à jour continue avec les suivants
+    temperature_removeConstantCalcul();
+    temperature_fixCmdNames();
+    foreach (eqLogic::byType('temperature') as $eq) {
+        try {
+            $eq->save();
+        } catch (Throwable $e) {
+        }
     }
+
+    // Sécurité : si une clé API subsiste malgré la purge, la désactiver et la restreindre
+    temperature_disableApiKey();
 }
 
-function updateLogicalId($eqLogic, $from, $to, $_historizeRound = null, $name = null, $unite = null)
+// Fonctions préfixées par l'id du plugin : pas de conflit avec les mêmes fonctions d'un autre plugin chargées dans le même processus PHP
+function temperature_updateLogicalId($eqLogic, $from, $to, $_historizeRound = null, $name = null, $unite = null)
 {
     $command = $eqLogic->getCmd(null, $from);
     if (is_object($command)) {
@@ -119,7 +127,7 @@ function updateLogicalId($eqLogic, $from, $to, $_historizeRound = null, $name = 
             $command->setLogicalId($to);
         }
         if ($_historizeRound != null) {
-            log::add('temperature', 'debug', '[INFO] ' . __('Correction de l\'Arrondi (Nombre de décimale) pour', __FILE__) . ' : ' . $from . ' ->  ' . __('Par la valeur', __FILE__) . ' : ' . $_historizeRound);
+            log::add('temperature', 'debug', '[INFO] ' . __('Correction de l\'arrondi (nombre de décimales) pour', __FILE__) . ' : ' . $from . ' ->  ' . __('Par la valeur', __FILE__) . ' : ' . $_historizeRound);
             $command->setConfiguration('historizeRound', $_historizeRound);
         }
         if ($name != null) {
@@ -134,16 +142,25 @@ function updateLogicalId($eqLogic, $from, $to, $_historizeRound = null, $name = 
         $command->save(true);
     }
 }
-function removeLogicId($cmdDel)
+// Fichiers des anciennes versions supprimés à la mise à jour (la mise à jour du plugin ne retire pas les fichiers absents de la nouvelle version)
+function temperature_removeOldFiles()
 {
-    $eqLogics = eqLogic::byType('temperature');
-    foreach ($eqLogics as $eqLogic) {
-        $cmd = $eqLogic->getCmd(null, $cmdDel);
-        if (is_object($cmd)) {
-            $cmd->remove();
+    $oldFiles = array(
+        // Fichier de présentation du dépôt GitHub, inutile dans Jeedom
+        'README.md',
+        // Traduction française inutile (le français est la langue des sources)
+        'core/i18n/fr_FR.json',
+    );
+    $root = dirname(__FILE__) . '/../';
+    foreach ($oldFiles as $oldFile) {
+        if (!file_exists($root . $oldFile)) {
+            continue;
         }
+        unlink($root . $oldFile);
+        log::add('temperature', 'debug', '| :fg-info:───▶︎ ' . __('Suppression du fichier', __FILE__) . ' ::/fg: ' . $oldFile);
     }
 }
+
 function temperature_remove()
 {
     $cron = cron::byClassAndFunction('temperature', 'pull');
@@ -151,8 +168,64 @@ function temperature_remove()
         $cron->remove();
     }
     // Suppression Clef API
+    temperature_removeApiKey();
+}
+
+// Correction du 27/12/2026 : formule de calcul réduite à un nombre (ex. "360", reste d'anciennes versions de la création des commandes) : la commande valait toujours ce nombre ; formule supprimée
+// Seul un nombre seul est supprimé : une formule de l'utilisateur (avec #value#, une autre commande ou une fonction) est conservée
+function temperature_removeConstantCalcul()
+{
+    foreach (eqLogic::byType('temperature') as $eqLogic) {
+        foreach ($eqLogic->getCmd('info') as $cmd) {
+            $calcul = trim((string) $cmd->getConfiguration('calculValueOffset', ''));
+            if ($calcul !== '' && is_numeric($calcul)) {
+                $cmd->setConfiguration('calculValueOffset', '');
+                $cmd->save(true);
+                log::add('temperature', 'debug', '│ ───▶︎ ' . $eqLogic->getHumanName() . ' : ' . $cmd->getName() . ' : ' . __('formule de calcul incorrecte supprimée', __FILE__) . ' (' . $calcul . ')');
+            }
+        }
+    }
+}
+
+// Noms de commandes corrigés (fautes d'orthographe) : la commande garde son id, ses scénarios et son historique
+// Commande renommée seulement si elle porte encore l'ancien nom : un nom choisi par l'utilisateur est conservé
+function temperature_fixCmdNames()
+{
+    $names = array(
+        'Pré Alerte Humidex' => 'Préalerte Humidex',
+    );
+    foreach (eqLogic::byType('temperature') as $eqLogic) {
+        foreach ($eqLogic->getCmd() as $cmd) {
+            if (!isset($names[$cmd->getName()])) continue;
+            $old = $cmd->getName();
+            $new = $names[$old];
+            if (is_object(cmd::byEqLogicIdCmdName($eqLogic->getId(), $new))) continue;
+            try {
+                $cmd->setName($new);
+                $cmd->save(true);
+                log::add('temperature', 'debug', '│ ───▶︎ ' . $eqLogic->getHumanName() . ' : ' . __('Nom de commande corrigé', __FILE__) . ' : ' . $old . ' ───▶︎ ' . $new);
+            } catch (Exception $e) {
+                log::add('temperature', 'debug', '│ ───▶︎ ' . $eqLogic->getHumanName() . ' : ' . __('Nom de commande non corrigé', __FILE__) . ' : ' . $old . ' (' . $e->getMessage() . ')');
+            }
+        }
+    }
+}
+
+// Purge d'une éventuelle clé API héritée (aucune API plugin exposée) : appelée au début de update et dans remove
+function temperature_removeApiKey()
+{
     $pluginId = basename(realpath(__DIR__ . '/..'));
     config::remove('api', $pluginId);
     config::remove("api::{$pluginId}::mode");
     config::remove("api::{$pluginId}::restricted");
+}
+
+// Sécurité : si une clé API subsiste malgré la purge, la désactiver et la restreindre
+function temperature_disableApiKey()
+{
+    $pluginId = basename(realpath(__DIR__ . '/..'));
+    if (config::byKey('api', $pluginId) !== '') {
+        config::save("api::{$pluginId}::mode", 'disable');
+        config::save("api::{$pluginId}::restricted", 1);
+    }
 }
